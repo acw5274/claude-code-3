@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="app-header">
+    <div id="header-nav">
+      <button id="btn-prev" aria-label="Previous month">&#8249;</button>
+      <h1 id="month-label"></h1>
+      <button id="btn-next" aria-label="Next month">&#8250;</button>
+    </div>
+    <div id="header-actions">
+      <button id="btn-today">Today</button>
+      <button id="btn-add-event">+ Add Event</button>
+    </div>
+  </header>
+
+  <main id="calendar">
+    <div id="day-headers" aria-hidden="true">
+      <span>Sun</span>
+      <span>Mon</span>
+      <span>Tue</span>
+      <span>Wed</span>
+      <span>Thu</span>
+      <span>Fri</span>
+      <span>Sat</span>
+    </div>
+    <div id="grid" role="grid" aria-label="Calendar grid"></div>
+  </main>
+
+  <div id="modal-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal">
+      <h2 id="modal-title">Add Event</h2>
+      <form id="event-form" novalidate>
+        <div class="form-group">
+          <label for="f-title">Title <span class="required" aria-hidden="true">*</span></label>
+          <input id="f-title" type="text" required maxlength="80" placeholder="Event title" autocomplete="off">
+          <span class="field-error" id="err-title" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="f-date">Date</label>
+          <input id="f-date" type="date" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-start">Start time</label>
+            <input id="f-start" type="time">
+          </div>
+          <div class="form-group">
+            <label for="f-end">End time</label>
+            <input id="f-end" type="time">
+          </div>
+        </div>
+        <span class="field-error" id="err-time" role="alert"></span>
+
+        <div class="form-group form-group--color">
+          <label for="f-color">Color</label>
+          <input id="f-color" type="color" value="#4f7de8">
+        </div>
+
+        <div class="form-group">
+          <label for="f-notes">Notes</label>
+          <textarea id="f-notes" rows="3" maxlength="500" placeholder="Optional notes…"></textarea>
+        </div>
+
+        <input id="f-id" type="hidden" value="">
+
+        <div id="modal-actions">
+          <button type="submit" id="btn-save">Save</button>
+          <button type="button" id="btn-delete" class="hidden danger">Delete</button>
+          <button type="button" id="btn-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
